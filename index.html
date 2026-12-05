@@ -97,7 +97,7 @@
             margin-bottom: 5px;
         }
 
-        input[type="text"], textarea {
+        input[type="text"], input[type="tel"], textarea {
             width: 100%;
             padding: 10px;
             border: 1px solid #CBD5E0;
@@ -116,7 +116,7 @@
             transition: background 0.3s;
         }
 
-        button:hover {
+        select, input[type="tel"] { width: 100%; padding: 10px; border: 1px solid #CBD5E0; border-radius: 6px; box-sizing: border-box; }\n        .privacy-note { background:#E8F4EA; padding:12px; border-radius:6px; font-size:.95rem; }\n        .form-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; }\n        .status-note { color:#555; font-size:.9rem; }\n        button:disabled { opacity:.6; cursor:wait; }\n        button:hover {
             background-color: #6A1B2E;
         }
 
@@ -196,73 +196,135 @@
         <p>(2) सहकारिता के कुल शुद्ध लाभ का न्यूनतम 25% हिस्सा अनिवार्य रूप से <strong>सामुदायिक कल्याण कोष</strong> में सुरक्षित रहेगा, जो बच्चों की आधुनिक शिक्षा (कोडिंग, विज्ञान) और बुजुर्गों की स्वास्थ्य ट्रैकिंग व उनके पारंपरिक ज्ञान को डिजिटल रूप से सहेजने का कार्य करेगा।</p>
     </div>
 
-    <!-- ऑनलाइन हस्ताक्षर और टिप्पणी करने का स्पेस -->
+    <!-- ऑनलाइन जन-समर्थन पंजीकरण -->
     <div class="interactive-section">
-        <h2>✍️ जन-समर्थन, ऑनलाइन हस्ताक्षर एवं टिप्पणी मंच</h2>
-        <p>इस ऐतिहासिक विधेयक को 30 करोड़ लोगों के आर्थिक और विधिक उत्थान की मिसाल बनाने के लिए अपना समर्थन दर्ज करें:</p>
-        
-        <div class="highlight-box">
-            वर्तमान कुल डिजिटल हस्ताक्षर: <span id="sig-count-display">1,248</span>
-        </div>
-
+        <h2>✍️ जन-समर्थन एवं जन-विमर्श पंजीकरण</h2>
+        <p>विधेयक के समर्थन और अपने सुझाव दर्ज करें। आपकी प्रविष्टि पहले समीक्षा के लिए जाएगी। स्वीकृति के बाद ही नाम और क्षेत्र सार्वजनिक सूची में दिखाई देंगे।</p>
+        <div class="highlight-box">स्वीकृत सार्वजनिक समर्थक: <span id="sig-count-display">लोड हो रहा है…</span></div>
         <form id="consultation-form">
-            <div class="form-group">
-                <label for="user-name">आपका नाम / नाम (नाम और टांडा/बस्ती का नाम):</label>
-                <input type="text" id="user-name" required placeholder="जैसे: अजय सिंह चौहान, भोपाल टांडा">
+            <div class="form-grid">
+                <div class="form-group"><label for="user-name">पूरा नाम *</label><input type="text" id="user-name" required maxlength="120" autocomplete="name" placeholder="अपना नाम लिखें"></div>
+                <div class="form-group"><label for="user-state">प्रदेश / राज्य *</label><input type="text" id="user-state" required maxlength="100" autocomplete="address-level1" placeholder="राज्य"></div>
+                <div class="form-group"><label for="user-district">जिला *</label><input type="text" id="user-district" required maxlength="100" placeholder="जिला"></div>
+                <div class="form-group"><label for="user-tehsil">तहसील *</label><input type="text" id="user-tehsil" required maxlength="100" placeholder="तहसील"></div>
+                <div class="form-group"><label for="user-settlement">टांडा / बस्ती (वैकल्पिक)</label><input type="text" id="user-settlement" maxlength="120" placeholder="टांडा या बस्ती का नाम"></div>
+                <div class="form-group"><label for="user-phone">मोबाइल नंबर * (निजी)</label><input type="tel" id="user-phone" required maxlength="16" autocomplete="tel" placeholder="+91 9876543210"></div>
             </div>
-            
-            <div class="form-group">
-                <label for="user-comment">इस विधेयक पर आपकी टिप्पणी / सुझाव:</label>
-                <textarea id="user-comment" rows="4" required placeholder="इस सहकारिता बिल पर अपने विचार या सुझाव यहाँ लिखें..."></textarea>
-            </div>
-
-            <button type="submit">विधेयक का समर्थन करें और हस्ताक्षर दर्ज करें</button>
+            <div class="form-group"><label for="user-address">पूरा आवासीय पता * (निजी)</label><textarea id="user-address" rows="2" required maxlength="500" autocomplete="street-address" placeholder="मकान/गली, गांव या शहर, पिन कोड"></textarea></div>
+            <div class="form-group"><label for="user-comment">विधेयक पर टिप्पणी / सुझाव (वैकल्पिक)</label><textarea id="user-comment" rows="4" maxlength="2000" placeholder="अपने विचार या सुझाव लिखें…"></textarea></div>
+            <div class="privacy-note"><strong>गोपनीयता:</strong> आपका नाम, प्रदेश, जिला, तहसील और (यदि दिया गया हो) टांडा/बस्ती का नाम स्वीकृति के बाद सार्वजनिक होंगे। मोबाइल नंबर और पूरा पता केवल अधिकृत प्रशासनिक उपयोग के लिए सुरक्षित रहेंगे; सार्वजनिक सूची में नहीं दिखेंगे।</div>
+            <div class="form-group" style="margin-top:15px"><label><input type="checkbox" id="public-consent" required style="width:auto"> मैं सहमत हूँ कि मेरा नाम, क्षेत्र और मेरी टिप्पणी (यदि दी गई हो) स्वीकृति के बाद सार्वजनिक रूप से प्रदर्शित की जा सकती है। *</label></div>
+            <button type="submit" id="submit-button">समर्थन दर्ज करें</button>
+            <p id="form-message" class="status-note" role="status" aria-live="polite"></p>
         </form>
-
-        <h3>हालिया टिप्पणियाँ और समर्थन:</h3>
-        <div id="comment-list">
-            <div class="comment-item">
-                <span class="comment-author">रामेश सिंह (राजस्थान टांडा):</span> 
-                <p>चुनाव आयोग द्वारा चुनाव कराने और 4 महीने में महासभा की बात बहुत क्रांतिकारी है। इससे हमारा हक हमारे पास रहेगा।</p>
-            </div>
-            <div class="comment-item">
-                <span class="comment-author">जोगिन्दर सिंह (पंजाब):</span> 
-                <p>हमारी अपनी युवाओं की टीम जब बुजुर्गों और बच्चों की जिम्मेदारी संभालेगी, तो समुदाय का ब्रेन-ड्रेन रुकेगा। पूर्ण समर्थन!</p>
-            </div>
-        </div>
+        <h3>स्वीकृत समर्थक एवं हालिया टिप्पणियाँ</h3>
+        <p class="status-note">यह सूची केवल समीक्षा के बाद स्वीकृत प्रविष्टियाँ दिखाती है। मोबाइल नंबर और पूरा पता कभी सार्वजनिक नहीं किए जाते।</p>
+        <div id="comment-list" aria-live="polite">सूची लोड हो रही है…</div>
     </div>
+
 </div>
 
 <script>
-    // फॉर्म और कमेंट हैंडलिंग के लिए जावास्क्रिप्ट
-    document.getElementById('consultation-form').addEventListener('submit', function(e) {
-        e.preventDefault();
-        
-        const nameInput = document.getElementById('user-name').value;
-        const commentInput = document.getElementById('user-comment').value;
-        
-        if(nameInput.trim() === '' || commentInput.trim() === '') return;
+    // Browser में केवल publishable key उपयोग करें; service_role/secret key कभी नहीं।
+    const SUPABASE_URL = "https://ctdmnkzogxkxwvmwhekc.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_jxk0eZJSsFnUFVUAkFd6Qw_DBAGn_gO";
+    const apiHeaders = {
+        "apikey": SUPABASE_PUBLISHABLE_KEY,
+        "Authorization": "Bearer " + SUPABASE_PUBLISHABLE_KEY,
+        "Content-Type": "application/json"
+    };
 
-        // कमेंट सूची में नया कमेंट जोड़ना
-        const commentList = document.getElementById('comment-list');
-        const newComment = document.createElement('div');
-        newComment.className = 'comment-item';
-        newComment.innerHTML = `<span class="comment-author">${nameInput}:</span><p>${commentInput}</p>`;
-        
-        // नए कमेंट को सबसे ऊपर दिखाना
-        commentList.insertBefore(newComment, commentList.firstChild);
-        
-        // हस्ताक्षर की संख्या बढ़ाना
-        const sigDisplay = document.getElementById('sig-count-display');
-        let currentCount = parseInt(sigDisplay.innerText.replace(/,/g, ''));
-        sigDisplay.innerText = (currentCount + 1).toLocaleString('en-IN');
-        
-        // फॉर्म रीसेट करना
-        document.getElementById('user-name').value = '';
-        document.getElementById('user-comment').value = '';
-        
-        alert('आपका समर्थन और हस्ताक्षर सफलतापूर्वक दर्ज कर लिए गए हैं! जय टांडा, जय सहकारिता।');
+    function showMessage(message, isError = false) {
+        const el = document.getElementById("form-message");
+        el.textContent = message;
+        el.style.color = isError ? "#a11" : "#176b35";
+    }
+
+    function normalizePhone(value) {
+        let phone = value.replace(/[\\s()-]/g, "");
+        if (/^[6-9][0-9]{9}$/.test(phone)) phone = "+91" + phone;
+        if (!/^\\+[1-9][0-9]{7,14}$/.test(phone)) {
+            throw new Error("कृपया मोबाइल नंबर देश कोड सहित सही रूप में लिखें, जैसे +91 9876543210।");
+        }
+        return phone;
+    }
+
+    async function loadPublicData() {
+        const countEl = document.getElementById("sig-count-display");
+        const listEl = document.getElementById("comment-list");
+        try {
+            const [countResponse, listResponse] = await Promise.all([
+                fetch(SUPABASE_URL + "/rest/v1/public_supporter_count?select=approved_supporters", { headers: apiHeaders }),
+                fetch(SUPABASE_URL + "/rest/v1/public_supporters?select=full_name,state_name,district,tehsil,settlement,comment,submitted_at&order=submitted_at.desc&limit=50", { headers: apiHeaders })
+            ]);
+            if (!countResponse.ok || !listResponse.ok) throw new Error("डेटा प्राप्त नहीं हो सका।");
+            const countRows = await countResponse.json();
+            const supporters = await listResponse.json();
+            countEl.textContent = Number(countRows[0]?.approved_supporters || 0).toLocaleString("en-IN");
+            listEl.replaceChildren();
+            if (!supporters.length) {
+                const empty = document.createElement("p");
+                empty.textContent = "अभी कोई प्रविष्टि स्वीकृत नहीं हुई है। आपका समर्थन समीक्षा के बाद यहाँ दिखाई देगा।";
+                listEl.appendChild(empty);
+                return;
+            }
+            supporters.forEach(item => {
+                const card = document.createElement("div");
+                card.className = "comment-item";
+                const author = document.createElement("span");
+                author.className = "comment-author";
+                author.textContent = item.full_name;
+                const location = document.createElement("p");
+                location.textContent = [item.settlement, item.tehsil, item.district, item.state_name].filter(Boolean).join(" · ");
+                card.append(author, location);
+                if (item.comment) {
+                    const comment = document.createElement("p");
+                    comment.textContent = item.comment;
+                    card.appendChild(comment);
+                }
+                listEl.appendChild(card);
+            });
+        } catch (error) {
+            countEl.textContent = "—";
+            listEl.textContent = "सार्वजनिक सूची अभी उपलब्ध नहीं है। कृपया कुछ देर बाद पुनः प्रयास करें।";
+            console.error(error);
+        }
+    }
+
+    document.getElementById("consultation-form").addEventListener("submit", async function(event) {
+        event.preventDefault();
+        const button = document.getElementById("submit-button");
+        button.disabled = true;
+        showMessage("आपकी जानकारी सुरक्षित रूप से भेजी जा रही है…");
+        try {
+            const payload = {
+                full_name: document.getElementById("user-name").value.trim(),
+                state_name: document.getElementById("user-state").value.trim(),
+                district: document.getElementById("user-district").value.trim(),
+                tehsil: document.getElementById("user-tehsil").value.trim(),
+                settlement: document.getElementById("user-settlement").value.trim() || null,
+                phone_e164: normalizePhone(document.getElementById("user-phone").value),
+                full_address: document.getElementById("user-address").value.trim(),
+                comment: document.getElementById("user-comment").value.trim() || null,
+                consent_public: document.getElementById("public-consent").checked
+            };
+            const response = await fetch(SUPABASE_URL + "/rest/v1/support_submissions", {
+                method: "POST",
+                headers: { ...apiHeaders, "Prefer": "return=minimal" },
+                body: JSON.stringify(payload)
+            });
+            if (response.status === 409) throw new Error("इस मोबाइल नंबर से समर्थन पहले दर्ज है।");
+            if (!response.ok) throw new Error("प्रविष्टि जमा नहीं हो सकी। जानकारी जाँचें और पुनः प्रयास करें।");
+            this.reset();
+            showMessage("आपका समर्थन प्राप्त हुआ। समीक्षा और स्वीकृति के बाद आपका नाम व क्षेत्र सार्वजनिक सूची में दिखेंगे।");
+        } catch (error) {
+            showMessage(error.message || "त्रुटि हुई। कृपया पुनः प्रयास करें।", true);
+        } finally {
+            button.disabled = false;
+        }
     });
+
+    loadPublicData();
 </script>
 
 </body>
