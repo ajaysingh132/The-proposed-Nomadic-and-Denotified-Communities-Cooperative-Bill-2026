@@ -241,9 +241,9 @@
     }
 
     function normalizePhone(value) {
-        let phone = value.replace(/[\\s()-]/g, "");
+        let phone = value.replace(/[\s()-]/g, "");
         if (/^[6-9][0-9]{9}$/.test(phone)) phone = "+91" + phone;
-        if (!/^\\+[1-9][0-9]{7,14}$/.test(phone)) {
+        if (!/^\+[1-9][0-9]{7,14}$/.test(phone)) {
             throw new Error("कृपया मोबाइल नंबर देश कोड सहित सही रूप में लिखें, जैसे +91 9876543210।");
         }
         return phone;
